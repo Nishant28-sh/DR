@@ -1,8 +1,8 @@
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Phone, Menu, X } from "lucide-react";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
-const WHATSAPP_NUMBER = "918708639550";
 const PHONE_NUMBER = "+918708639550";
 
 export default function Header() {
@@ -10,13 +10,13 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const navItems = [
-    { key: "nav.home", href: "#home" },
-    { key: "nav.about", href: "#about" },
-    { key: "nav.services", href: "#services" },
-    { key: "nav.howItWorks", href: "#how-it-works" },
-    { key: "nav.gallery", href: "#gallery" },
-    { key: "nav.pricing", href: "#pricing" },
-    { key: "nav.contact", href: "#contact" },
+    { key: "nav.home", href: "/#home" },
+    { key: "nav.about", href: "/#about" },
+    { key: "nav.services", href: "/#services" },
+    { key: "nav.howItWorks", href: "/#how-it-works" },
+    { key: "nav.gallery", href: "/#gallery" },
+    { key: "nav.pricing", href: "/#pricing" },
+    { key: "nav.contact", href: "/#contact" },
   ];
 
   return (
@@ -28,11 +28,11 @@ export default function Header() {
 
       <header className="sticky top-0 z-50 bg-card/98 backdrop-blur-md border-b border-border">
         <div className="container-main flex items-center justify-between px-4 py-3">
-          <a href="#home" className="flex items-center gap-2">
+          <Link to="/" className="flex items-center gap-2">
             <span className="text-xl md:text-2xl font-bold font-poppins text-primary">
               Agri<span className="text-accent">Wing</span> Spray
             </span>
-          </a>
+          </Link>
 
           {/* Desktop nav */}
           <nav className="hidden lg:flex items-center gap-6">
@@ -56,9 +56,16 @@ export default function Header() {
               {lang === "en" ? "हिंदी" : "English"}
             </button>
 
+            <Link
+              to="/booking"
+              className="hidden md:inline-flex items-center rounded-full bg-accent px-5 py-2 text-sm font-bold text-accent-foreground shadow-cta hover:opacity-90 transition-opacity"
+            >
+              {lang === "hi" ? "बुक करें" : "Book Now"}
+            </Link>
+
             {/* Contact Us button */}
             <a
-              href="#contact"
+              href="/#contact"
               className="hidden md:flex items-center gap-1.5 rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90 transition-opacity"
             >
               {t("nav.contact")}
@@ -104,6 +111,13 @@ export default function Header() {
               <Phone className="h-5 w-5" />
               {t("hero.callNow")}
             </a>
+            <Link
+              to="/booking"
+              onClick={() => setMenuOpen(false)}
+              className="flex items-center justify-center rounded-lg border border-accent/40 bg-accent/10 px-4 py-3 text-base font-semibold text-accent-foreground hover:bg-accent/20"
+            >
+              {lang === "hi" ? "बुक करें" : "Book Now"}
+            </Link>
           </nav>
         )}
       </header>

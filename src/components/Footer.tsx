@@ -1,5 +1,5 @@
 import { useLanguage } from "@/contexts/LanguageContext";
-import { Instagram, Youtube, Facebook } from "lucide-react";
+import { Instagram, Youtube, Facebook, Mail, MapPin, PhoneCall } from "lucide-react";
 
 export default function Footer() {
   const { lang, t } = useLanguage();
@@ -45,9 +45,18 @@ export default function Footer() {
             <div>
               <h4 className="font-semibold mb-3 text-sm uppercase tracking-wider opacity-80">{t("footer.contactInfo")}</h4>
               <ul className="space-y-2 text-sm opacity-70">
-                <li>📞 +91 87086 39550</li>
-                <li>📧 info@agriwingspray.com</li>
-                <li>📍 Sohna, Haryana</li>
+                <li className="inline-flex items-center gap-2">
+                  <PhoneCall className="h-4 w-4" aria-hidden="true" />
+                  +91 87086 39550
+                </li>
+                <li className="inline-flex items-center gap-2">
+                  <Mail className="h-4 w-4" aria-hidden="true" />
+                  info@agriwingspray.com
+                </li>
+                <li className="inline-flex items-center gap-2">
+                  <MapPin className="h-4 w-4" aria-hidden="true" />
+                  Sohna, Haryana
+                </li>
               </ul>
             </div>
             <div>

@@ -1,11 +1,12 @@
 import { useLanguage } from "@/contexts/LanguageContext";
 import heroDrone from "@/assets/hero-drone.jpg";
+import { MessageCircle, PhoneCall } from "lucide-react";
+import { Link } from "react-router-dom";
 
-const WHATSAPP_NUMBER = "918708639550";
+const PHONE_NUMBER = "+918708639550";
 
 export default function HeroSection() {
   const { t } = useLanguage();
-  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("नमस्ते! मुझे फ्री कोटेशन चाहिए।")}`;
 
   return (
     <section id="home" className="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
@@ -35,19 +36,23 @@ export default function HeroSection() {
             Book | Spray | Pay
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-8 py-4 text-lg font-bold text-accent-foreground shadow-cta hover:scale-105 transition-transform"
+            <Link
+              to="/booking"
+              className="group inline-flex min-w-[230px] items-center justify-center gap-3 rounded-full bg-accent px-8 py-4 text-lg font-bold text-accent-foreground shadow-cta transition-all duration-300 hover:-translate-y-0.5 hover:brightness-105"
             >
-              {t("hero.cta")} 🚀
-            </a>
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-black/10">
+                <MessageCircle className="h-4 w-4" />
+              </span>
+              <span>{t("hero.cta")}</span>
+            </Link>
             <a
-              href="#contact"
-              className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-primary-foreground/50 px-8 py-4 text-lg font-semibold text-primary-foreground hover:bg-primary-foreground/10 transition-colors"
+              href={`tel:${PHONE_NUMBER}`}
+              className="group inline-flex min-w-[230px] items-center justify-center gap-3 rounded-full border-2 border-primary-foreground/50 bg-primary-foreground/5 px-8 py-4 text-lg font-semibold text-primary-foreground backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-foreground/15"
             >
-              {t("hero.callNow")} 📞
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-primary-foreground/30 bg-primary-foreground/10">
+                <PhoneCall className="h-4 w-4" />
+              </span>
+              <span>{t("hero.callNow")}</span>
             </a>
           </div>
         </div>
